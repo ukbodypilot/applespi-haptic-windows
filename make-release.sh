@@ -26,5 +26,6 @@ cp installer/* "$OUT/"
 cp LICENSE "$OUT/LICENSE.txt"
 cp README.md "$OUT/README.md"
 (cd dist && bsdtar -a -cf "applespi-haptic-windows-$VER.zip" "applespi-haptic-windows-$VER")
+makensis -V2 -DVERSION="$VER" -DSRC="$PWD/$OUT" -DOUTFILE="$PWD/dist/applespi-haptic-windows-setup-$VER.exe" setup/setup.nsi
 rm -rf dist/mpt
-ls -la dist/*.zip
+ls -la dist/*.zip dist/*.exe
