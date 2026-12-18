@@ -1,7 +1,5 @@
 # applespi-haptic for Windows: the Force Touch click under Boot Camp
 
-**Not released yet.**
-
 Under Windows (Boot Camp), the Force Touch trackpad of the 12-inch MacBook
 registers a press but never clicks back: Apple's Boot Camp drivers leave the
 trackpad's actuator without a driver. This driver gives it one. When you press,
@@ -71,7 +69,8 @@ it needs:
 
 ## Install
 
-1. Download the zip from Releases and unzip it.
+1. Download `applespi-haptic-windows-1.0.0.0.zip` from
+   [Releases](https://github.com/ukbodypilot/applespi-haptic-windows/releases/latest) and unzip it.
 2. Double-click `install.cmd` and allow it to run as Administrator.
 3. If Test Mode is off, it offers to turn it on; restart and run it again.
 4. Press the trackpad.
