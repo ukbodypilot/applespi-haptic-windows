@@ -1,0 +1,45 @@
+; applespi-haptic for Windows: Force Touch actuator of the 12-inch MacBook (MacBook8,1)
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %Prov%
+CatalogFile = mbhaptic.cat
+DriverVer   = 12/18/2026,0.4.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %Disk%
+
+[SourceDisksFiles]
+mbhaptic.sys = 1
+
+[Manufacturer]
+%Mfg% = Models,NTamd64
+
+[Models.NTamd64]
+%Desc% = Inst, SPI\VID_05AC&PID_0272&MI_03
+
+[Inst.NT]
+CopyFiles = Files
+
+[Files]
+mbhaptic.sys
+
+[Inst.NT.Services]
+AddService = MbHaptic, 0x00000002, Svc
+
+[Svc]
+ServiceType   = 1
+StartType     = 3
+ErrorControl  = 1
+ServiceBinary = %13%\mbhaptic.sys
+
+[Strings]
+Prov = "applespi-haptic"
+Mfg  = "applespi-haptic"
+Desc = "Force Touch actuator (applespi-haptic)"
+Disk = "mbhaptic"

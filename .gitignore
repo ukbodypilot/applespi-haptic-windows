@@ -1,0 +1,6 @@
+build/
+*.sys
+*.cat
+*.cer
+*.pfx
+*.pvk
