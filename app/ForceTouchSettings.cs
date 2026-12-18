@@ -2,7 +2,10 @@
 // Reads and writes HKLM\SYSTEM\CurrentControlSet\Services\MbHaptic\Config; the
 // driver re-reads it after every click. Builds with Mono (mcs) or .NET Framework csc.
 using System;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing;
+using System.Security.Principal;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
@@ -19,6 +22,15 @@ static class Program
 	static void Main()
 	{
 		try { SetProcessDPIAware(); } catch { }
+		// The settings live under HKLM: ask for Administrator, as the installer does.
+		if (!new WindowsPrincipal(WindowsIdentity.GetCurrent()).IsInRole(WindowsBuiltInRole.Administrator)) {
+			try {
+				Process.Start(new ProcessStartInfo(Application.ExecutablePath) { UseShellExecute = true, Verb = "runas" });
+			} catch (Win32Exception) {
+				// The user said no at the prompt.
+			}
+			return;
+		}
 		Application.EnableVisualStyles();
 		Application.SetCompatibleTextRenderingDefault(false);
 		if (Registry.LocalMachine.OpenSubKey(SettingsForm.ConfigPath) == null) {
@@ -181,7 +193,7 @@ class SettingsForm : Form
 			if (warned)
 				return;
 			warned = true;
-			MessageBox.Show(this, "Could not save the setting (" + ex.Message + ").\n\nRun install.cmd again, or open this app as administrator.",
+			MessageBox.Show(this, "Could not save the setting (" + ex.Message + ").\n\nIs the Force Touch driver still installed? Run install.cmd again.",
 				Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 		}
 	}
