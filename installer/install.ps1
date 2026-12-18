@@ -84,6 +84,21 @@ if ($ClickPressure -ge 0) {
 	Say "click pressure: $ClickPressure"
 }
 
+Step 'Installing the Force Touch settings app'
+New-Item -ItemType Directory $AppDir -Force | Out-Null
+Copy-Item "$PSScriptRoot\app\ForceTouchSettings.exe" $AppDir -Force
+$sh = (New-Object -ComObject WScript.Shell).CreateShortcut($AppLink)
+$sh.TargetPath = "$AppDir\ForceTouchSettings.exe"
+$sh.Description = 'Force Touch click settings'
+$sh.Save()
+# Let normal users change the click settings without an Administrator prompt.
+# The driver caps every value it reads, so a bad value only changes the feel.
+$acl = Get-Acl "$SvcKey\Config"
+$users = New-Object Security.Principal.SecurityIdentifier 'S-1-5-32-545'
+$acl.AddAccessRule((New-Object Security.AccessControl.RegistryAccessRule($users, 'QueryValues, SetValue, ReadKey', 'Allow')))
+Set-Acl "$SvcKey\Config" $acl
+Say 'Start menu: Force Touch settings'
+
 Step 'Restarting the trackpad (it stops for a few seconds)'
 Remove-Item "$SvcKey\Parameters" -Recurse -ErrorAction SilentlyContinue
 Restart-Devices @($tp.InstanceId, $act.InstanceId)

@@ -86,6 +86,8 @@ static volatile LONG g_codes[8], g_codeCounts[8];
 /* Pressure calibration: total pressure at the firmware's own press/release edges. */
 static volatile LONG g_fwPressP[4], g_fwRelP[4], g_fwPressN, g_fwRelN, g_peakP, g_touchP;
 static volatile LONG g_ourClicked, g_lastFw;
+/* Peak pressure of the press in progress, and of the last finished one (for the settings app). */
+static volatile LONG g_curPeak, g_lastPressPeak, g_pressDirty;
 
 static const UCHAR k_wave[] = { 0x03, 0x02, 0x22, 0x48, 0x49, 0x01, 0x04, 0x60,
 				0x17, 0x2d, 0x03, 0x02, 0x18, 0x32, 0x1e };
@@ -324,6 +326,11 @@ static VOID MbWork(PDEVICE_OBJECT dev, PVOID ctx)
 		}
 		MbPlay(act->Lower, ev);
 	}
+	if (InterlockedExchange(&g_pressDirty, 0)) {
+		MbRecord(L"last_press_p", (ULONG)g_lastPressPeak);
+		MbRecord(L"presses", (ULONG)g_presses);
+		MbLoadConfig();
+	}
 	if (InterlockedExchange(&g_diagQueued, 0)) {
 		MbLoadConfig();
 		MbDumpDiag();
@@ -421,14 +428,19 @@ static NTSTATUS MbReadDone(PDEVICE_OBJECT dev, PIRP irp, PVOID ctx)
 			g_ourClicked = fw;
 		}
 
+		if (clicked && pressure > g_curPeak)
+			g_curPeak = pressure;
 		if (InterlockedExchange(&g_lastClicked, clicked) != clicked) {
 			if (clicked) {
 				InterlockedIncrement(&g_presses);
 				MbQueueEvent(EV_PRESS);
 			} else {
 				InterlockedIncrement(&g_releases);
-				if (g_release)
-					MbQueueEvent(EV_RELEASE);
+				g_lastPressPeak = g_curPeak;
+				g_curPeak = 0;
+				InterlockedExchange(&g_pressDirty, 1);
+				/* Plays the release tick if enabled; either way records the press. */
+				MbQueueEvent(g_release && g_enabled ? EV_RELEASE : EV_NONE);
 			}
 		}
 	} else {

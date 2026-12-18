@@ -41,6 +41,12 @@ if (-not $KeepTouchpadDriver) {
 	}
 }
 
+Step 'Removing the settings app'
+Get-Process ForceTouchSettings -ErrorAction SilentlyContinue | Stop-Process -Force
+Remove-Item $AppLink -ErrorAction SilentlyContinue
+Remove-Item $AppDir -Recurse -Force -ErrorAction SilentlyContinue
+Say 'done'
+
 Step 'Removing the service and settings'
 sc.exe delete MbHaptic 2>&1 | Out-Null
 Remove-Item $SvcKey -Recurse -ErrorAction SilentlyContinue

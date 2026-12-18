@@ -4,6 +4,8 @@ $HwActuator  = 'SPI\VID_05AC&PID_0272&MI_03'   # Force Touch actuator
 $HwTrackpad  = 'SPI\VID_05AC&PID_0272&MI_02'   # trackpad
 $CertSubject = 'CN=applespi-haptic test signing'
 $SvcKey      = 'HKLM:\SYSTEM\CurrentControlSet\Services\MbHaptic'
+$AppDir      = Join-Path $env:ProgramFiles 'applespi-haptic'
+$AppLink     = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Force Touch settings.lnk'
 
 if (-not ('MbhSetup' -as [type])) {
 	Add-Type -TypeDefinition @"

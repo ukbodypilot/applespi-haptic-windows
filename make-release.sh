@@ -6,8 +6,12 @@ VER=$(sed -n 's/^DriverVer *= *[^,]*,\(.*\)$/\1/p' driver/mbhaptic.inf | tr -d '
 MPT_TAG=2105-3979
 MPT_SHA=cea0449aa773dbbb70abdfc787be99335dabbd2719588cebbb8806f397b4fad2
 ./build.sh
+mkdir -p build/app
+mcs -target:winexe -optimize+ -platform:anycpu -sdk:4.5 \
+	-r:System.Windows.Forms.dll -r:System.Drawing.dll \
+	-out:build/app/ForceTouchSettings.exe app/ForceTouchSettings.cs
 OUT=dist/applespi-haptic-windows-$VER
-rm -rf dist && mkdir -p "$OUT/driver" "$OUT/touchpad" dist/mpt
+rm -rf dist && mkdir -p "$OUT/driver" "$OUT/touchpad" "$OUT/app" dist/mpt
 curl -fsSL -o dist/mpt/mpt.zip \
 	"https://github.com/imbushuo/mac-precision-touchpad/releases/download/$MPT_TAG/Drivers-amd64-ReleaseMSSigned.zip"
 echo "$MPT_SHA  dist/mpt/mpt.zip" | sha256sum -c -
@@ -17,6 +21,7 @@ for f in LICENSE.md LICENSE-MIT.md LICENSE-GPL.md; do
 	curl -fsSL -o "$OUT/touchpad/$f" "https://raw.githubusercontent.com/imbushuo/mac-precision-touchpad/master/$f"
 done
 cp build/pkg/mbhaptic.sys driver/mbhaptic.inf "$OUT/driver/"
+cp build/app/ForceTouchSettings.exe "$OUT/app/"
 cp installer/* "$OUT/"
 cp LICENSE "$OUT/LICENSE.txt"
 cp README.md "$OUT/README.md"
