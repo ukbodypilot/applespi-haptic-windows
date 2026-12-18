@@ -89,26 +89,29 @@ it needs:
 
 ## Install
 
-1. Download `applespi-haptic-windows-1.0.0.0.zip` from
-   [Releases](https://github.com/ukbodypilot/applespi-haptic-windows/releases/latest) and unzip it.
-2. Double-click `install.cmd` and allow it to run as Administrator.
-3. If Test Mode is off, it offers to turn it on; restart and run it again.
-4. Press the trackpad.
+1. Download `applespi-haptic-windows-setup-1.2.0.0.exe` from
+   [Releases](https://github.com/ukbodypilot/applespi-haptic-windows/releases/latest)
+   and run it.
+2. If Test Mode is off, Setup offers to turn it on; restart and run it again.
+   If Smart App Control is on, it explains and asks before turning it off.
+3. Press the trackpad. **Touchpad force settings** is in the Start menu.
 
-It signs the driver with a certificate it makes on your PC, installs it,
+Setup signs the driver with a certificate it makes on your PC, installs it,
 installs mac-precision-touchpad 2105-3979 (bundled unchanged, Microsoft-signed)
-as the trackpad driver, and puts the click listener under it. Options, from an
-Administrator PowerShell: `.\install.ps1 -ClickPressure 200` (firm), or
-`-NoTouchpadDriver` to keep Apple's trackpad driver.
+as the trackpad driver, and puts the click listener under it. To remove it all,
+uninstall **Force Touch click for the 12-inch MacBook** in Settings → Apps:
+that also puts Apple's trackpad driver back. Test Mode stays on; turn it off
+with `bcdedit /set testsigning off` and a restart.
 
-`uninstall.cmd` removes all of it and puts Apple's trackpad driver back.
-`-KeepTouchpadDriver` keeps mac-precision-touchpad. Test Mode stays on; turn it
-off with `bcdedit /set testsigning off` and a restart.
+**Without Setup:** the zip from the same release has the same files. Unzip it
+and double-click `install.cmd` (`uninstall.cmd` to remove). From an
+Administrator PowerShell, `.\install.ps1 -ClickPressure 200` sets a firm
+click, and `-NoTouchpadDriver` keeps Apple's trackpad driver.
 
 ## Building
 
-On Linux with mingw-w64 and bsdtar: `./build.sh` builds the driver,
-`./make-release.sh` makes the installer zip in `dist/`.
+On Linux with mingw-w64, Mono, NSIS and bsdtar: `./build.sh` builds the
+driver, `./make-release.sh` makes the zip and Setup.exe in `dist/`.
 
 ## Credits
 
