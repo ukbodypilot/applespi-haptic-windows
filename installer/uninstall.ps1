@@ -42,8 +42,8 @@ if (-not $KeepTouchpadDriver) {
 }
 
 Step 'Removing the settings app'
-Get-Process ForceTouchSettings -ErrorAction SilentlyContinue | Stop-Process -Force
-Remove-Item $AppLink -ErrorAction SilentlyContinue
+Get-Process TouchpadForceSettings, ForceTouchSettings -ErrorAction SilentlyContinue | Stop-Process -Force
+Remove-Item $AppLink, "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Force Touch settings.lnk" -ErrorAction SilentlyContinue
 Remove-Item $AppDir -Recurse -Force -ErrorAction SilentlyContinue
 Say 'done'
 

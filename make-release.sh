@@ -9,7 +9,7 @@ MPT_SHA=cea0449aa773dbbb70abdfc787be99335dabbd2719588cebbb8806f397b4fad2
 mkdir -p build/app
 mcs -target:winexe -optimize+ -platform:anycpu -sdk:4.5 \
 	-r:System.Windows.Forms.dll -r:System.Drawing.dll \
-	-out:build/app/ForceTouchSettings.exe app/ForceTouchSettings.cs
+	-out:build/app/TouchpadForceSettings.exe app/TouchpadForceSettings.cs
 OUT=dist/applespi-haptic-windows-$VER
 rm -rf dist && mkdir -p "$OUT/driver" "$OUT/touchpad" "$OUT/app" dist/mpt
 curl -fsSL -o dist/mpt/mpt.zip \
@@ -21,7 +21,7 @@ for f in LICENSE.md LICENSE-MIT.md LICENSE-GPL.md; do
 	curl -fsSL -o "$OUT/touchpad/$f" "https://raw.githubusercontent.com/imbushuo/mac-precision-touchpad/master/$f"
 done
 cp build/pkg/mbhaptic.sys driver/mbhaptic.inf "$OUT/driver/"
-cp build/app/ForceTouchSettings.exe "$OUT/app/"
+cp build/app/TouchpadForceSettings.exe "$OUT/app/"
 cp installer/* "$OUT/"
 cp LICENSE "$OUT/LICENSE.txt"
 cp README.md "$OUT/README.md"

@@ -56,8 +56,14 @@ Apple SPI bus driver
 
 ## Settings
 
-`HKLM\SYSTEM\CurrentControlSet\Services\MbHaptic\Config`, all DWORDs. They
-are re-read every few seconds while the trackpad is in use.
+Open **Touchpad force settings** from the Start menu (it asks for
+Administrator). It has a slider for how hard to press, with Light / Medium /
+Firm presets and a readout of how hard your last press was, plus strength,
+softness and the release tick. Changes apply from your next click.
+
+The settings live in
+`HKLM\SYSTEM\CurrentControlSet\Services\MbHaptic\Config`, all DWORDs, and
+can also be set there directly. The driver re-reads them after every click.
 
 | Value | Default | Meaning |
 |---|---|---|

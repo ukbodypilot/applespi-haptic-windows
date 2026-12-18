@@ -1,4 +1,4 @@
-// Force Touch settings: a small window for the applespi-haptic driver's settings.
+// Touchpad force settings: a small window for the applespi-haptic driver's settings.
 // Reads and writes HKLM\SYSTEM\CurrentControlSet\Services\MbHaptic\Config; the
 // driver re-reads it after every click. Builds with Mono (mcs) or .NET Framework csc.
 using System;
@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: System.Reflection.AssemblyTitle("Force Touch settings")]
+[assembly: System.Reflection.AssemblyTitle("Touchpad force settings")]
 [assembly: System.Reflection.AssemblyProduct("applespi-haptic-windows")]
 [assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 
@@ -35,7 +35,7 @@ static class Program
 		Application.SetCompatibleTextRenderingDefault(false);
 		if (Registry.LocalMachine.OpenSubKey(SettingsForm.ConfigPath) == null) {
 			MessageBox.Show("The Force Touch driver is not installed.\n\nRun install.cmd from the applespi-haptic-windows download first.",
-				"Force Touch settings", MessageBoxButtons.OK, MessageBoxIcon.Information);
+				"Touchpad force settings", MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return;
 		}
 		Application.Run(new SettingsForm());
@@ -60,7 +60,7 @@ class SettingsForm : Form
 
 	public SettingsForm()
 	{
-		Text = "Force Touch settings";
+		Text = "Touchpad force settings";
 		FormBorderStyle = FormBorderStyle.FixedDialog;
 		MaximizeBox = false;
 		MinimizeBox = true;

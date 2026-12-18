@@ -84,12 +84,16 @@ if ($ClickPressure -ge 0) {
 	Say "click pressure: $ClickPressure"
 }
 
-Step 'Installing the Force Touch settings app'
+Step 'Installing the Touchpad force settings app'
 New-Item -ItemType Directory $AppDir -Force | Out-Null
-Copy-Item "$PSScriptRoot\app\ForceTouchSettings.exe" $AppDir -Force
+Get-Process TouchpadForceSettings, ForceTouchSettings -ErrorAction SilentlyContinue | Stop-Process -Force
+Start-Sleep -Milliseconds 500
+# Earlier name of the app (1.1 test builds)
+Remove-Item "$AppDir\ForceTouchSettings.exe", "$env:ProgramData\Microsoft\Windows\Start Menu\Programs\Force Touch settings.lnk" -ErrorAction SilentlyContinue
+Copy-Item "$PSScriptRoot\app\TouchpadForceSettings.exe" $AppDir -Force
 $sh = (New-Object -ComObject WScript.Shell).CreateShortcut($AppLink)
-$sh.TargetPath = "$AppDir\ForceTouchSettings.exe"
-$sh.Description = 'Force Touch click settings'
+$sh.TargetPath = "$AppDir\TouchpadForceSettings.exe"
+$sh.Description = 'Touchpad force and click settings'
 $sh.Save()
 # The app asks for Administrator itself. Undo the extra write access that the
 # 1.1 test build gave to Users.
@@ -97,7 +101,7 @@ $acl = Get-Acl "$SvcKey\Config"
 $users = New-Object Security.Principal.SecurityIdentifier 'S-1-5-32-545'
 $acl.PurgeAccessRules($users)
 Set-Acl "$SvcKey\Config" $acl
-Say 'Start menu: Force Touch settings'
+Say 'Start menu: Touchpad force settings'
 
 Step 'Restarting the trackpad (it stops for a few seconds)'
 Remove-Item "$SvcKey\Parameters" -Recurse -ErrorAction SilentlyContinue
