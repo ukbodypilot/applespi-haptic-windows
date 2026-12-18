@@ -14,4 +14,4 @@ x86_64-w64-mingw32-gcc -O2 -Wall -Wextra -Wno-multichar -Wno-unused-parameter \
 	-o build/pkg/mbhaptic.sys driver/mbhaptic.c -lntoskrnl -lhal
 python3 tools/pe_checksum.py build/pkg/mbhaptic.sys
 cp driver/mbhaptic.inf build/pkg/
-echo "built build/pkg: copy it to Windows and run scripts/sign-and-stage.ps1"
+echo "built build/pkg (./make-release.sh makes the installer zip)"

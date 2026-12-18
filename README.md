@@ -1,7 +1,6 @@
 # applespi-haptic for Windows: the Force Touch click under Boot Camp
 
-**Work in progress, not released yet.** The driver works; the one-step installer
-is still being written.
+**Not released yet.**
 
 Under Windows (Boot Camp), the Force Touch trackpad of the 12-inch MacBook
 registers a press but never clicks back: Apple's Boot Camp drivers leave the
@@ -70,10 +69,27 @@ it needs:
 - **Smart App Control off** (Windows 11). It blocks test-signed drivers, and it
   can't be turned back on without reinstalling Windows.
 
+## Install
+
+1. Download the zip from Releases and unzip it.
+2. Double-click `install.cmd` and allow it to run as Administrator.
+3. If Test Mode is off, it offers to turn it on; restart and run it again.
+4. Press the trackpad.
+
+It signs the driver with a certificate it makes on your PC, installs it,
+installs mac-precision-touchpad 2105-3979 (bundled unchanged, Microsoft-signed)
+as the trackpad driver, and puts the click listener under it. Options, from an
+Administrator PowerShell: `.\install.ps1 -ClickPressure 200` (firm), or
+`-NoTouchpadDriver` to keep Apple's trackpad driver.
+
+`uninstall.cmd` removes all of it and puts Apple's trackpad driver back.
+`-KeepTouchpadDriver` keeps mac-precision-touchpad. Test Mode stays on; turn it
+off with `bcdedit /set testsigning off` and a restart.
+
 ## Building
 
-On Linux with mingw-w64: `./build.sh`. Then copy `build/pkg` to the Mac and
-run `scripts\sign-and-stage.ps1` as Administrator.
+On Linux with mingw-w64 and bsdtar: `./build.sh` builds the driver,
+`./make-release.sh` makes the installer zip in `dist/`.
 
 ## Credits
 
