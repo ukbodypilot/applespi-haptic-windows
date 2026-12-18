@@ -14,6 +14,20 @@ the same on Linux.
 [mac-precision-touchpad](https://github.com/imbushuo/mac-precision-touchpad)
 2105-3979 as the trackpad driver.
 
+## Which Macs
+
+| Mac | Model ID | Status |
+|---|---|---|
+| MacBook 12-inch, Early 2015 | MacBook8,1 | **Works** (tested) |
+| MacBook 12-inch, 2016 and 2017 | MacBook9,1, MacBook10,1 | Unknown: the installer checks and stops if the trackpad is not supported |
+| MacBook Pro, 2016 to 2019 | MacBookPro13,x to 15,x | Not yet: different trackpad IDs. Testers wanted, please open an issue |
+
+To see your model ID in Windows, run this in PowerShell:
+`(Get-CimInstance Win32_ComputerSystem).Model`
+
+The installer looks for the trackpad itself (Apple SPI `VID_05AC&PID_0272`)
+and changes nothing on a Mac without it.
+
 ## How it works
 
 One small kernel driver (`mbhaptic.sys`, plain WDM) with two roles:
